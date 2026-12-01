@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+---
+
+# Core Development Rules
+
+- Always use TypeScript strict mode
+- Write tests for all new features
+- Use meaningful variable names
+- Never commit console.log statements
