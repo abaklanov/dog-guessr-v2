@@ -1,0 +1,218 @@
+<project_specification>
+  <project_name>Dog Guessr -- Guess dog breeds</project_name>
+
+  <overview>
+    Build a quiz game where the amin purpose is to guess dog breeds by a picture of a dog. 
+    The app is devided into 2 main areas: animation half and the quiz one.
+    The animation part takes up the upper part of the screen. It contains a scene, where a corgi sits. It reacts to players 
+    answers whether they are right or wrong. It sits idling, gets sad with incorrect answers, jumps over gates when
+    the answer is right. It gets a bone as a treat when the game is won, gets sad, when the game is over at loss.
+    The quiz part loads a picture of a dog and proposes to guess what breed it is from 4 different answers.
+    The app should be responsive, tested with both unit and e2e tests
+  </overview>
+
+  <technology_stack>
+    <api>
+        You can take the dog breeds api docs here: https://dog.ceo/dog-api/documentation
+    </api>
+    <frontend>
+      <framework>React with Vite</framework>
+      <styling>Tailwind CSS (via CDN)</styling>
+      <state_management>React hooks and context</state_management>
+      <routing>React Router for navigation</routing>
+      <markdown>React Markdown for message rendering</markdown>
+      <code_highlighting>Syntax highlighting for code blocks</code_highlighting>
+      <port>Only launch on port {frontend_port}</port>
+    </frontend>
+    <communication>
+      <api>REST api with native support</api>
+    </communication>
+  </technology_stack>
+
+
+  <prerequisites>
+    <environment_setup>
+      - Frontend dependencies pre-installed via yarn
+    </environment_setup>
+  </prerequisites>
+
+  <core_features>
+    <animation>
+      - It take up 50% of the screen by height
+      - It should be responsive
+      - If the screen is wider than the assets it's made of, seamlessly repeat the background, clouds, trees and ground by x axis
+      - Background, ground, trees and clouds can be cropped if the screen is smaller in width
+      - It cosists of images in assets folder + progress bar
+      - It contains the background with mountains and sky, the sun, clouds, trees, ground, corgi, barriers and miscelanoius stuff
+      - Corgi and sun retain their relative places on the screen despite changing the viewport and not duplicate
+      - The layers are positioned in the next order from bottom to top: background, sun, clouds, trees, corgi, barriers, ground 
+      - There is a parllax effect when the scene is moving, e.g. when the corgi runs
+      - Background, clouds, trees and ground are affected by the moving
+      - Prarllax effect should affect those layers in the following order for the top speed to the lowest: ground, trees, clouds, background
+      - FOr the moving speed use adjustable separate constants
+      - Start with the default 80s, 50s, 30s, 16s respectively for those layers mentioned above
+      <background>
+        - The main image is blue background as sky and mountains
+        - It is responsive
+        - It repeats itself by x axis if the screen is too wide
+        - Search for it in /assets folder by the name background.png
+        - It should sit on the grass of the ground srpite
+        - Make an adjustable constant for a relative and responsive offset from the bottom of the animation area, so that the 
+        developer could precisely put the background to the ground grass
+      </background>
+      <ground>
+        - It locates at the very bottom of the animation area
+        - It is responsive
+        - It repeats itself by x asix if the screen is wider than the width of the image
+      </ground>
+      <sun>
+        - Sun always locates 10% off top right corner of the screen in the sky 
+        - It should not repear itself
+      </sun>
+      <trees>
+        - This represents trees in the back and is depicted in trees.png file in the assets folder
+        - It is responsive
+        - It repeats itself by x axis if the screen is too wide
+        - Search for it in /assets folder by the name trees.png
+        - It should sit on the grass of the ground srpite
+        - Make an adjustable constant for a relative and responsive offset from the bottom of the animation area, so that the 
+        developer could precisely put the image to the ground grass
+      </trees>
+      <clouds>
+        - This represents clouds in the back and is depicted in clouds.png file in the assets folder
+        - It is responsive
+        - It repeats itself by x axis if the screen is too wide
+        - Search for it in /assets folder by the name clouds.png
+        - It should be in the sky
+        - Make an adjustable constant for a relative and responsive offset from the top of the animation area, so that the 
+        developer could precisely put the image into the animation area
+      </clouds>
+      <corgi>
+        - This represents the main character of the animation, the corgi
+        - It should be located at the left side of the screen at 25% off the left adge
+        - It should sit precisely on the grass of the ground
+        - Make its position adjustable by the developer by creating a relative offset from the bottom
+        of the animation area
+        - Corgi has several states: idle, running, jumping, sad, happy. These represent corgi's current animation
+        <idle_corgi>
+          - the purpose of this state is to show the dog in a idling position, waiting for a player's input
+          - Idle corgi consists of 2 frames of the sprite image
+          - Animation frequency is 500ms, make it adjustable constant
+          - check for the file corgi-idle.png in assets folder
+          - height of this picture is the basis for ither sprites
+        <idle_corgi>
+        <running_corgi>
+          - the purpose of this is to depict moving to the next quiz question
+          - Running corgi consist of two frames of the sprite image
+          - animation frequency is 500ms, make it a separate constant from idling animation frequency
+          - check for the sprite in the assets folder (corgin-running)
+          - add a scaling constant, so the developer could adjust the height of the sprite relative to other corgi sprites
+          - come up with a good scaling value. Percentage? Viewport units? This will be used for other sprites as well
+        </running_corgi>
+        <jumping_corgi>
+          - the purpose of this is to show corgi jumping over the barriers
+          - find the sprite in the assets folder
+          - sprite consists of 8 images, use much lower frequency for switching frames
+          - create an adjustable constant for frequncy, start with 100ms per frame as a default
+          - create an adjustable constant to control the height of the jump
+          - add a scaling constant, so the developer could adjust the height of the sprite relative to other corgi sprites
+          - jumping happens on the same spot without moving
+        </jumping_corgi>
+        <sad_corgi>
+          - This represents a sad corgi
+          - Look up for the asset
+          - Sprite contains 2 frames
+          - Use the same frequency for the animation as for idling one
+          - add a scaling constant, so the developer could adjust the height of the sprite relative to other corgi sprites
+        </sad_corgi>
+        <happy_corgi>
+          - this represent a happy corgi for example in the end of the game when it's a win
+          - it's a static image and has no animation
+          - find the image in the assets folder
+          - add a scaling constant, so the developer could adjust the height of the sprite relative to other corgi sprites
+        </happy_corgi>
+        <corgi_animation>
+          - there should be a possibility of changing the state of the corgi
+          - By default corgi is idling
+          - It is idling whe waiting for the player's actions
+          - When a quiz answer is correct, the corgi jumps above the gates
+          - When a quiz answer is wrong, corgi gets sad
+          - When the game is won, the corgi get happy
+          - When the game is lost, the corgi gets sad
+        </corgi_animation>
+      </corgi>
+      <barriers>
+        - Barriers/gates represent an obstacle, a new quiz question in the animation area
+        - One gate rolls in from the right side and stop at the corgi, when the question is presented
+        - The speed is 2s on the full screen, but adjustable depending on the screen size and should take much less in the portrait mobile viewp
+        - When the answer to the quiz question is correct, the corgi jumps over the barrier. Which is achieve by the barrier moving to the left
+        - There should appear another barrier that comes into the frame from the right
+        - When the answer is incorrect, barrier do not move. no new barrier appear
+        - When the game is won, no new barrier appear
+      </barriers>
+      <progress_bar>
+        - this represents how many points the player currently has
+        - progress bar is located in the top center of the animation area
+        - it consists of a number of steps to win, in other words how many questions one needs to answer correctly to win
+        - By default it's 4 black dots and a bone, connected with a block stripe
+        - Make sure to have a configurable constant for the number of steps one needs to endure to win the
+        - When the player answers correctly one black dot changes to a small icon of a corgi
+        - For now use idling corgi, one frame
+        - When any of the consecutive answers are answered, color the stripe between steps in a contrasting to blue color
+      </progress_bar>
+    </animation>
+    <quiz>
+      - quiz area should be the other 50% of the screen below the animation area
+      - quiz area is for playing the quiz, by answering questions
+      <title>
+        - quiz area should contain a title of the game at the very top center of the area
+      </title>
+      <start>
+        - by deafult there's a start game button
+        - clicking the button causes the game to start
+        - after the click, a quiz question appears
+      </start>
+      <question>
+        - question is for playing the guess game
+        - question contains the picture and 4 options to guess
+        - 4 options to guess from are 3 random breeds and the right one taken from the breed list from the dog API
+        - when the picture and the options are being loaded show a skeleton, visually representing the structure of the quiz question
+        - use tailwind to build the skeleton
+        - after a selected answer it's still selected for some time, then the next round starts
+        <picture>
+          - picture is a random photo of a dog from the dog API
+          - picture is located to the left of the options, it should be as big as possible for the available space
+          - picture is responsive
+          - on small devicdes it should be on top of the options
+        </picture>
+        <options>
+          - these represent possible options to choose from to guess the dog breed
+          - there should 4 of them
+          - 3 options are random 
+          - 1 options is the right answer
+          - take the options from the list of breeds
+          - when the player selects the right answer tha button should change color to green
+          - when the player selects a wrong answer the button should change its color to red 
+          - when the player selects a wrong answer the right answer button should change green and flash three times
+          - options should be responsive
+          - on bigger screens they appear on the right side of the picture
+          - on the small screens they should appear below the picture
+        </options>
+      </question>
+    </quiz>
+    <main_concepts>
+      - by default the animation area is rendered, corgi is idling and the start button in the quiz area is shown
+      - after clicking the start button, the first round starts, the corgi runs, the first barrier appears and stops at the corgi, the dog starts idling again, the first quiz question appears
+      - after the answer if it's correct, the corgi jumps, barrier leaves the view throught the left, corgi runs, a new barrier approaches the corgi, then the corgi idles, a new quiz questions appears
+      - if the answer is wrong, the corgi gets sad, the barrier stays, no new barries appears, a new questions is loaded
+      - there're 5 steps to win
+      - there're 8 attempts
+      - use constants to contain these values and adjust when needed
+      - if the answers correctly to the last question, corgi jumps, the barrier leaves, no new barrier appears, corgi runs for a bit and then turns happy. A You Won message appears in the animation area on top of other layers
+      - If the player runs out of attempts and still never reached 5 right answers, the dog turns sad, the barrier statys, no new barrier appears, there's a message You Lose in the animation area, on top of everything
+    </main_concepts>
+  </core_features>
+  <data>
+    - keep the score in the state
+    - cache breed list you get from the api for 1 week, use an adjustable constant for that
+  </data>
