@@ -9,7 +9,7 @@
       "Verify the project type-checks in TypeScript strict mode",
       "Verify the dev server listens only on its single configured port"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

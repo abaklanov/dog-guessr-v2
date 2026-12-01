@@ -1,0 +1,2 @@
+2026-12-01
+Booted the Vite + React + TypeScript app with Yarn. The Dog Guessr screen renders, strict typecheck passes, and the dev server is pinned to port 5173.

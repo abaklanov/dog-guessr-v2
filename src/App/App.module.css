@@ -1,0 +1,18 @@
+:global(:root) {
+  --color-page: #f7f3ea;
+  --color-ink: #1c1917;
+}
+
+:global(html),
+:global(body) {
+  margin: 0;
+  background: var(--color-page);
+}
+
+.screen {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: Georgia, "Times New Roman", serif;
+}

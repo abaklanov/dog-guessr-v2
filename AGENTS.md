@@ -5,6 +5,8 @@
 - Typescript
 - React
 - Vite
+- React Testing Library
+- Playwright
 
 ## Project information
 
@@ -31,3 +33,7 @@
 
 - /src folder for all the app source code
 - /src/assets is for sprites and graphics for the app
+
+## Agents information
+
+- Always check the rules and skills written for agentic work
