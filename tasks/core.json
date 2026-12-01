@@ -1,0 +1,57 @@
+[
+  {
+    "category": "functional",
+    "description": "Vite React TypeScript app boots with Yarn",
+    "steps": [
+      "Install dependencies with yarn",
+      "Start the Vite dev server",
+      "Verify a React screen loads in the browser",
+      "Verify the project type-checks in TypeScript strict mode",
+      "Verify the dev server listens only on its single configured port"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Tailwind CSS is loaded from the CDN",
+    "steps": [
+      "Open the app",
+      "Verify the Tailwind browser build is included from the CDN",
+      "Verify a utility class on the page changes layout or color"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The screen splits into an animation half and a quiz half",
+    "steps": [
+      "Open the app",
+      "Verify the animation region fills the top half of the viewport height",
+      "Verify the quiz region fills the bottom half of the viewport height",
+      "Resize the window and verify both regions stay at half the viewport height",
+      "Verify the page itself does not scroll to reveal either region"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The game screen is shown through React Router",
+    "steps": [
+      "Open the app",
+      "Verify the home route renders the animation area and the quiz area",
+      "Load the home route directly and verify the same game screen appears"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A random photo can be loaded for a chosen breed",
+    "steps": [
+      "Take one breed from the cached breed list",
+      "Request a random image for that breed from the Dog CEO API",
+      "Verify the returned image URL is kept for the question",
+      "Verify the breed that was requested is kept as the correct answer"
+    ],
+    "passes": false
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "category": "functional",
+    "description": "Game state keeps the score, attempts, and win rules",
+    "steps": [
+      "Start a game and answer a question correctly",
+      "Verify the score in shared state increases by one",
+      "Answer a question incorrectly",
+      "Verify the score stays the same and the used attempt count increases by one",
+      "Verify steps to win defaults to 5 through a named constant",
+      "Verify the attempt limit defaults to 8 through a separate named constant",
+      "Change either constant and verify the win and loss checks follow the new value"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The Dog CEO breed list is cached for one week",
+    "steps": [
+      "Start the app with an empty cache",
+      "Verify the breed list is requested from the Dog CEO breeds API",
+      "Reload within the cache window",
+      "Verify the breed list is read from the cache and not requested again",
+      "Verify the cache lifetime defaults to 7 days through a named constant",
+      "Expire the cache using that constant and verify the next load requests the list again"
+    ],
+    "passes": false
+  }
+]

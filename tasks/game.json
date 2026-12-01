@@ -1,0 +1,75 @@
+[
+  {
+    "category": "functional",
+    "description": "A fresh visit shows an idle corgi and the start button",
+    "steps": [
+      "Open the app",
+      "Verify the scene is visible and the corgi is idling",
+      "Verify the scenery is still",
+      "Verify the quiz region shows the start button and no question",
+      "Verify the score is 0 and 8 attempts remain"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Starting the game delivers the first barrier and the first question",
+    "steps": [
+      "Click the start-game button",
+      "Verify the corgi switches to running and the scenery scrolls while it runs",
+      "Verify the first barrier enters from the right and stops in front of the corgi",
+      "Verify the corgi returns to idle and the scenery stops scrolling",
+      "Verify the first question is shown in the quiz region"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A correct answer advances the score and the next round",
+    "steps": [
+      "Answer a question correctly while the score is still below the winning total",
+      "Verify the score in the shared state increases by 1 and the attempt count stays the same",
+      "Verify the corgi jumps in place while the current barrier leaves to the left",
+      "Verify the corgi then runs, the scenery scrolls, and a new barrier stops in front of the corgi",
+      "Verify the corgi returns to idle, the scenery stops, and the next question is shown"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A wrong answer spends an attempt and deals another question",
+    "steps": [
+      "Answer a question incorrectly while attempts will still remain",
+      "Verify the score stays the same and the used attempt count increases by 1",
+      "Verify the corgi plays the sad animation",
+      "Verify the current barrier stays in front of the corgi and no new barrier enters",
+      "Verify a new question is shown on that same barrier"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Five correct answers win the game",
+    "steps": [
+      "Give the fifth correct answer required by the win-length constant",
+      "Verify the corgi jumps and the current barrier leaves to the left",
+      "Verify no new barrier enters",
+      "Verify the corgi runs for a short stretch and then switches to the happy sprite with the bone",
+      "Verify a You Won message is shown above every scene layer",
+      "Verify no further question is dealt"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Running out of attempts loses the game",
+    "steps": [
+      "Submit the 8th wrong answer while the score is still below 5",
+      "Verify the corgi switches to the sad animation",
+      "Verify the current barrier stays and no new barrier enters",
+      "Verify a You Lose message is shown above every scene layer",
+      "Verify no further question is dealt"
+    ],
+    "passes": false
+  }
+]

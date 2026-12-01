@@ -1,0 +1,100 @@
+[
+  {
+    "category": "functional",
+    "description": "The animation half hosts a layered scene",
+    "steps": [
+      "Open the app",
+      "Verify the scene fills the animation region",
+      "Verify layers are positioned inside that region",
+      "Verify scenery that extends past the region is cropped rather than widening the page"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Sky and mountains tile across the scene",
+    "steps": [
+      "Open the app",
+      "Verify the scene draws src/assets/background.png",
+      "Widen the viewport past the image and verify the image repeats horizontally with no gap",
+      "Narrow the viewport below the image width and verify the image crops instead of scaling the page",
+      "Verify a named bottom-offset constant sits the image on the grass of the ground",
+      "Change that constant and verify only the background moves up or down"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The ground sits on the bottom edge and tiles",
+    "steps": [
+      "Open the app",
+      "Verify the scene draws src/assets/ground.png along the bottom of the animation region",
+      "Widen the viewport past the image and verify the ground repeats horizontally with no gap",
+      "Narrow the viewport and verify the ground crops",
+      "Verify the ground stays pinned to the bottom when the window is resized"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The sun stays in the top-right of the sky",
+    "steps": [
+      "Open the app",
+      "Verify the scene draws a single src/assets/sun.png",
+      "Verify the sun sits 10% in from the top and 10% in from the right of the animation region",
+      "Resize the viewport and verify the sun keeps that relative position",
+      "Widen the viewport and verify the sun is not repeated"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Clouds tile across the sky",
+    "steps": [
+      "Open the app",
+      "Verify the scene draws src/assets/clouds.png in the sky",
+      "Widen the viewport past the image and verify the clouds repeat horizontally with no gap",
+      "Narrow the viewport and verify the clouds crop",
+      "Verify a named top-offset constant places the clouds below the top of the animation region",
+      "Change that constant and verify only the clouds move up or down"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The forest tiles and sits on the grass",
+    "steps": [
+      "Open the app",
+      "Verify the trees layer draws src/assets/forest.png",
+      "Widen the viewport past the image and verify the forest repeats horizontally with no gap",
+      "Narrow the viewport and verify the forest crops",
+      "Verify a named bottom-offset constant sits the trees on the grass of the ground",
+      "Change that constant and verify only the forest moves up or down"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Scene layers stack in a fixed order",
+    "steps": [
+      "Open the app with the scenery, sun, corgi slot, and barrier slot in place",
+      "Verify the paint order from back to front is background, sun, clouds, forest, corgi, barriers, then ground",
+      "Verify the ground overlay covers the bottom of the layers behind it",
+      "Verify the sun stays behind the clouds and the forest"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A moving scene scrolls the scenery at different speeds",
+    "steps": [
+      "Put the scene into its moving state",
+      "Verify background, clouds, forest, and ground scroll horizontally",
+      "Verify the speed order from fastest to slowest is ground, forest, clouds, then background",
+      "Verify each of those layers has its own adjustable speed constant",
+      "Verify the defaults are 80s for ground, 50s for forest, 30s for clouds, and 16s for background, with a larger value scrolling faster",
+      "Verify the sun and the corgi stay in place and are not repeated while the scenery moves"
+    ],
+    "passes": false
+  }
+]

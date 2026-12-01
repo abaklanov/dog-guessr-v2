@@ -1,0 +1,47 @@
+[
+  {
+    "category": "functional",
+    "description": "The progress bar sits at the top center of the scene",
+    "steps": [
+      "Open the app",
+      "Verify the progress bar is centered horizontally in the animation region",
+      "Verify it sits along the top of the animation region",
+      "Verify it stays centered when the viewport is resized"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The bar shows every step required to win and ends in a bone",
+    "steps": [
+      "Open the app with the default win length of 5",
+      "Verify the bar shows 4 black dots followed by the bone from src/assets/bone.png",
+      "Verify a black stripe connects the dots and the bone",
+      "Change the win-length constant and verify the number of dots updates so the bone remains the last marker"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A correct answer turns the next dot into a corgi",
+    "steps": [
+      "Start a game and answer one question correctly",
+      "Verify the first black dot is replaced by a single frame of src/assets/corgi-idle.png",
+      "Answer another question correctly",
+      "Verify the next dot is replaced and the earlier corgi marker stays",
+      "Verify a wrong answer does not replace a dot"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The stripe fills between completed steps",
+    "steps": [
+      "Answer two questions correctly in a row",
+      "Verify the stripe segment between those completed steps changes to a color that reads clearly against the blue sky",
+      "Verify the stripe beyond the current score stays black",
+      "Answer incorrectly and verify no new stripe segment is filled"
+    ],
+    "passes": false
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "category": "functional",
+    "description": "The quiz area shows the game title",
+    "steps": [
+      "Open the app",
+      "Verify the title Dog Guessr is visible",
+      "Verify the title is centered at the top of the quiz region",
+      "Start a game and verify the title stays in that place"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The start button begins the first question",
+    "steps": [
+      "Open the app",
+      "Verify a start-game button is shown and no question is shown yet",
+      "Click the start-game button",
+      "Verify the button is replaced by the first quiz question"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A loading question shows a Tailwind skeleton",
+    "steps": [
+      "Start a round while the photo and the options are still loading",
+      "Verify a skeleton is shown in the quiz region",
+      "Verify the skeleton is built with Tailwind utilities",
+      "Verify the skeleton has a large image block and four option blocks",
+      "Verify the skeleton disappears once the photo and the four options are ready"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The question shows a large photo of the chosen breed",
+    "steps": [
+      "Wait for a question to finish loading",
+      "Verify the photo is the random Dog CEO image requested for the correct breed",
+      "Verify the photo uses as much of the quiz area as the layout allows",
+      "Resize the viewport and verify the photo scales with the available space"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The question offers four breed choices",
+    "steps": [
+      "Wait for a question to finish loading",
+      "Verify exactly four breed options are shown",
+      "Verify one option is the breed the photo was requested for",
+      "Verify the other three options are different breeds taken at random from the cached breed list",
+      "Play several rounds and verify the correct breed is not locked to the same button position"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The photo and the options reflow on a narrow screen",
+    "steps": [
+      "Open a loaded question on a wide viewport",
+      "Verify the photo is on the left and the four options are on the right",
+      "Narrow the viewport to a small-screen width",
+      "Verify the photo moves above the options",
+      "Verify all four options remain visible below the photo"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The correct breed button turns green",
+    "steps": [
+      "Load a question",
+      "Select the breed that matches the photo",
+      "Verify that button turns green",
+      "Verify the other buttons do not turn green or red"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A wrong breed turns red and the right breed flashes green",
+    "steps": [
+      "Load a question",
+      "Select a breed that does not match the photo",
+      "Verify the selected button turns red",
+      "Verify the button for the correct breed turns green",
+      "Verify the correct button flashes green three times"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The selected answer stays up briefly before the next round",
+    "steps": [
+      "Select an answer while the game is still in progress",
+      "Verify the selected button stays in its result color",
+      "Verify the delay before the next round is a named constant",
+      "Wait for that delay and verify the next question replaces the answered one",
+      "Verify the buttons cannot be used to submit a second answer during the delay"
+    ],
+    "passes": false
+  }
+]

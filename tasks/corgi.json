@@ -1,0 +1,89 @@
+[
+  {
+    "category": "functional",
+    "description": "The corgi stands on the left side of the scene",
+    "steps": [
+      "Open the app",
+      "Verify a single corgi is drawn at 25% from the left edge of the animation region",
+      "Verify a named bottom-offset constant places its feet on the grass",
+      "Resize the viewport and verify the corgi keeps that relative position",
+      "Widen the viewport and verify the corgi is not repeated"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The idle corgi plays two frames",
+    "steps": [
+      "Open the app before the game starts",
+      "Verify the corgi uses src/assets/corgi-idle.png",
+      "Verify the sheet is split into two side-by-side frames and the frames alternate",
+      "Verify the frame interval comes from a named constant that defaults to 500ms",
+      "Verify this idle height is the reference size for the other corgi sprites"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The running corgi plays two frames",
+    "steps": [
+      "Switch the corgi to the running state",
+      "Verify the sprite comes from src/assets/corgi-running.png",
+      "Verify the sheet is split into two side-by-side frames and the frames alternate",
+      "Verify the frame interval is a separate constant from the idle interval and defaults to 500ms",
+      "Verify a named scale constant sizes the sprite relative to the idle corgi height"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The jumping corgi plays eight frames in place",
+    "steps": [
+      "Switch the corgi to the jumping state",
+      "Verify the sprite comes from src/assets/corgi-jumping.png",
+      "Verify the sheet is played as eight frames, four columns by two rows, from left to right and top to bottom",
+      "Verify the frame interval comes from a named constant that defaults to 100ms",
+      "Verify a named constant controls how high the jump reads",
+      "Verify a named scale constant sizes the sprite relative to the idle corgi height",
+      "Verify the corgi stays on the same horizontal spot for the whole jump"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The sad corgi plays two frames",
+    "steps": [
+      "Switch the corgi to the sad state",
+      "Verify the sprite comes from src/assets/corgi-sad.png",
+      "Verify the two side-by-side frames alternate and the sheet is not treated as more than two frames",
+      "Verify the animation uses the same frame-interval constant as the idle corgi",
+      "Verify a named scale constant sizes the sprite relative to the idle corgi height"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The happy corgi is a still image holding a bone",
+    "steps": [
+      "Switch the corgi to the happy state",
+      "Verify the sprite comes from src/assets/corgi-happy.png",
+      "Verify the image shows the corgi holding a bone",
+      "Verify the image does not cycle through frames",
+      "Verify a named scale constant sizes the sprite relative to the idle corgi height"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "The corgi sprite follows the current game signal",
+    "steps": [
+      "Leave the game waiting for input and verify the idle animation is playing",
+      "Signal a correct answer and verify the jumping animation plays",
+      "Signal a wrong answer and verify the sad animation plays",
+      "Signal a win and verify the happy sprite is shown",
+      "Signal a loss and verify the sad animation plays",
+      "Return to waiting for input and verify the idle animation plays again"
+    ],
+    "passes": false
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "category": "functional",
+    "description": "A barrier stands on the grass in the barrier layer",
+    "steps": [
+      "Show a barrier in the scene",
+      "Verify it draws src/assets/barrier.png",
+      "Verify it is painted in front of the corgi and behind the ground",
+      "Verify a named bottom-offset constant places its feet on the grass"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A new question brings one barrier in from the right",
+    "steps": [
+      "Present a quiz question on a wide viewport",
+      "Verify one barrier enters from the right edge",
+      "Verify it stops in front of the corgi",
+      "Verify the crossing takes 2 seconds on a full-width screen",
+      "Verify that duration is an adjustable constant and is shorter in a portrait mobile viewport",
+      "Verify a second barrier does not enter while this question is waiting for an answer"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A correct answer clears the barrier and brings in the next one",
+    "steps": [
+      "Answer a question correctly before the game is won",
+      "Verify the current barrier moves off through the left edge",
+      "Verify a new barrier then enters from the right and stops in front of the corgi",
+      "Verify only one barrier is on screen once the new one has stopped"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "A wrong answer leaves the current barrier where it is",
+    "steps": [
+      "Answer a question incorrectly while attempts remain",
+      "Verify the current barrier does not move",
+      "Verify no new barrier enters from the right"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Winning clears the last barrier and does not spawn another",
+    "steps": [
+      "Answer the last required question correctly",
+      "Verify the current barrier moves off through the left edge",
+      "Verify no new barrier enters"
+    ],
+    "passes": false
+  }
+]
