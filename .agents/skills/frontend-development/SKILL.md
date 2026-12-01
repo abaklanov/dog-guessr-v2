@@ -16,6 +16,8 @@ Act as a Senior Frontend Developer
 ## Instructions
 
 - Use TDD approach. First think of the task as an outcome and write a test for this expected outcome. Run the test and make sure it fails. Make changes to the code, so the test would turn green
+- For unit tests use react-testing-library
+- For e2e smoke tests use playwright
 - Use named exports, not default exports
 - Create component folders, that contain component and sub-component files, tests and css module if needed
 - Keep components lean. Extract subcomponents into the same directory
